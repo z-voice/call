@@ -23,6 +23,25 @@ RTP_END: int = 10100
 # How long a call rings before giving up, in seconds.
 RING_SECONDS: int = 45
 
+# A call whose far side has sent no audio for this long is hung up, so a lost hang-up
+# cannot leave a satellite stuck in a call (and refusing new ones). Seconds.
+RTP_TIMEOUT: int = 60
+RTP_TIMEOUT_HOLD: int = 300
+
+# Asterisk modules this app never uses: they only fill the log with 'declined to load'.
+UNUSED_MODULES: tuple[str, ...] = (
+    "app_adsiprog.so", "app_agent_pool.so", "app_alarmreceiver.so", "app_amd.so", "app_confbridge.so",
+    "app_festival.so", "app_followme.so", "app_getcpeid.so", "app_minivm.so", "app_page.so",
+    "app_queue.so", "app_voicemail.so", "app_voicemail_imap.so", "cdr_csv.so", "cdr_manager.so",
+    "cdr_sqlite3_custom.so", "cel_manager.so", "cel_sqlite3_custom.so", "chan_console.so", "chan_iax2.so",
+    "chan_unistim.so", "pbx_ael.so", "pbx_dundi.so", "pbx_lua.so", "res_adsi.so", "res_ari.so",
+    "res_ari_applications.so", "res_ari_asterisk.so", "res_ari_bridges.so", "res_ari_channels.so",
+    "res_ari_device_states.so", "res_ari_endpoints.so", "res_ari_events.so", "res_ari_playbacks.so",
+    "res_ari_recordings.so", "res_ari_sounds.so", "res_calendar.so", "res_hep.so", "res_hep_pjsip.so",
+    "res_hep_rtcp.so", "res_http_media_cache.so", "res_parking.so", "res_phoneprov.so",
+    "res_pjsip_notify.so", "res_pjsip_phoneprov_provider.so", "res_prometheus.so", "res_stun_monitor.so",
+)
+
 PRIVATE_NETWORKS: tuple[str, ...] = ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
 
 
@@ -40,6 +59,8 @@ def pjsip_conf(options: Options, cert: Path, key: Path) -> str:
 [global]
 type=global
 user_agent=z-voice-call
+; the Debug setting: every SIP message in the log
+debug={'yes' if options.debug else 'no'}
 
 ; --- the house line: Linphone over TLS, SRTP audio
 [tls]
@@ -92,6 +113,8 @@ force_rport=yes
 rewrite_contact=yes
 direct_media=no
 ice_support=no
+rtp_timeout={RTP_TIMEOUT}
+rtp_timeout_hold={RTP_TIMEOUT_HOLD}
 
 ; --- satellites: one shared login, home network only, plain G.711 (the Echo plugin cannot encrypt)
 ; Never port 5060: the Echo kernel's SIP helper drops the plugin's call invites there.
@@ -126,6 +149,8 @@ deny=0.0.0.0/0.0.0.0
 permit={satellite_permit}
 contact_deny=0.0.0.0/0.0.0.0
 contact_permit={satellite_permit}
+rtp_timeout={RTP_TIMEOUT}
+rtp_timeout_hold={RTP_TIMEOUT_HOLD}
 direct_media=no
 rtp_symmetric=yes
 force_rport=yes
@@ -180,7 +205,8 @@ def logger_conf() -> str:
 
 
 def modules_conf() -> str:
-    return "[modules]\nautoload=yes\n"
+    noload: str = "".join(f"noload => {module}\n" for module in UNUSED_MODULES)
+    return f"[modules]\nautoload=yes\n{noload}"
 
 
 def render(options: Options, cert: Path, key: Path) -> dict[str, str]:

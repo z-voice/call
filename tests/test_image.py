@@ -71,8 +71,14 @@ def test_launcher_accepted_the_settings(container: str) -> None:
 
 def test_asterisk_accepted_every_section(container: str) -> None:
     complaint: str
-    for complaint in ("Could not create an object", "Could not find option"):
+    for complaint in ("Could not create an object", "Could not find option", "declined to load"):
         assert complaint not in container
+
+
+def test_call_modules_are_running(container: str) -> None:
+    module: str
+    for module in ("chan_pjsip.so", "res_srtp.so", "app_dial.so", "res_pjsip_outbound_registration.so"):
+        assert "Running" in asterisk(f"module show like {module}")
 
 
 def test_endpoints_and_rules_are_loaded(container: str) -> None:

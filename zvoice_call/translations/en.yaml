@@ -13,3 +13,6 @@ configuration:
   family:
     name: Family
     description: Who the satellites can call, and who may call the house. Name is what you say ("call Dad"); Linphone is their account name.
+  debug:
+    name: Debug
+    description: Write every call message to the log, for troubleshooting. Switch off afterwards; the log then holds call details.

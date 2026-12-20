@@ -47,6 +47,8 @@ entry `dad` → `dad.smith`; phone as above.
 | 10 | Family calls in, **mobile data with Linphone's IPv6 switched off** | **Pass.** Phone came in over carrier IPv4; ACK arrived; audio steady both ways 1 min 20 s+ |
 | 11 | Echo calls phone (HA action), mobile data, IPv6 off | **Pass.** Audio steady both ways on both legs, 1½ min+ |
 
+| 12 | The **z-voice Call app installed in HA** from the GitHub repository; Echo pointed at HA's IP | Echo signed in (`Phone line: registered`); Echo → phone and phone → house calls both worked |
+
 Lessons:
 - **Calls fail when the phone uses IPv6 and the house only has IPv4.** Linphone's server
   doesn't get the phone's in-call messages back to the house across that gap. The home

@@ -100,6 +100,7 @@ class Options(BaseModel):
     satellite_password: Annotated[Secret, Field(min_length=12)]
     satellite_port: Annotated[int, Field(ge=1024, le=65535)] = 5062
     family: list[FamilyMember] = []
+    debug: bool = False
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:

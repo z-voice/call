@@ -1,5 +1,5 @@
 name: z-voice Call
-version: "0.1.0"
+version: "0.1.1"
 slug: zvoice_call
 description: Call family phones from your voice satellites, and let family call the house.
 url: https://github.com/z-voice/call
@@ -15,6 +15,7 @@ options:
   satellite_password: ""
   satellite_port: 5062
   family: []
+  debug: false
 schema:
   house_account: str
   house_password: password
@@ -23,3 +24,4 @@ schema:
   family:
     - name: str
       linphone: str
+  debug: bool
