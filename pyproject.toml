@@ -1,0 +1,27 @@
+[project]
+name = "z-voice-call"
+version = "0.0.0"
+description = "Voice-satellite calling for Home Assistant: an Asterisk app linking satellites to family phones via Linphone"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.9,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.390",
+    "pytest>=8.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["zvoice_call/src/zvoice_call"]
+
+[tool.pytest.ini_options]
+pythonpath = ["zvoice_call/src"]
+testpaths = ["tests"]

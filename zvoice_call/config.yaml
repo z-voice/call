@@ -1,0 +1,25 @@
+name: z-voice Call
+version: "0.1.0"
+slug: zvoice_call
+description: Call family phones from your voice satellites, and let family call the house.
+url: https://github.com/z-voice/call
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+host_network: true
+options:
+  house_account: ""
+  house_password: ""
+  satellite_password: ""
+  satellite_port: 5062
+  family: []
+schema:
+  house_account: str
+  house_password: password
+  satellite_password: password
+  satellite_port: port
+  family:
+    - name: str
+      linphone: str

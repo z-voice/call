@@ -1,0 +1,15 @@
+configuration:
+  house_account:
+    name: House Linphone account
+    description: The free sip.linphone.org account the house calls from, e.g. "smithhouse".
+  house_password:
+    name: House Linphone password
+  satellite_password:
+    name: Satellite password
+    description: Make up a long password (12+ characters). Enter it in each satellite's Phone (SIP) plugin.
+  satellite_port:
+    name: Satellite port
+    description: Keep 5062. Never 5060 (Echo satellites drop calls on that port).
+  family:
+    name: Family
+    description: Who the satellites can call, and who may call the house. Name is what you say ("call Dad"); Linphone is their account name.
