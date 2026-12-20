@@ -23,9 +23,15 @@ RTP_END: int = 10100
 # How long a call rings before giving up, in seconds.
 RING_SECONDS: int = 45
 
+# How often the house renews its Linphone sign-in. Short, so a sign-in left over from a
+# restart expires soon (Linphone offers incoming calls to every sign-in). Seconds.
+REGISTRATION_SECONDS: int = 300
+
 # A call whose far side has sent no audio for this long is hung up, so a lost hang-up
-# cannot leave a satellite stuck in a call (and refusing new ones). Seconds.
-RTP_TIMEOUT: int = 60
+# cannot leave a satellite stuck in a call (and refusing new ones). Phones and satellites
+# send audio continuously during a call, even in silence. Seconds.
+# (A phone on the same home Wi-Fi as the house: Linphone's server loses its hang-up.)
+RTP_TIMEOUT: int = 20
 RTP_TIMEOUT_HOLD: int = 300
 
 # Asterisk modules this app never uses: they only fill the log with 'declined to load'.
@@ -87,7 +93,7 @@ outbound_auth=linphone-auth
 server_uri=sip:{LINPHONE_DOMAIN}\\;transport=tls
 client_uri=sip:{house}@{LINPHONE_DOMAIN}
 contact_user={house}
-expiration=600
+expiration={REGISTRATION_SECONDS}
 retry_interval=60
 line=yes
 endpoint=linphone

@@ -47,9 +47,14 @@ entry `dad` → `dad.smith`; phone as above.
 | 10 | Family calls in, **mobile data with Linphone's IPv6 switched off** | **Pass.** Phone came in over carrier IPv4; ACK arrived; audio steady both ways 1 min 20 s+ |
 | 11 | Echo calls phone (HA action), mobile data, IPv6 off | **Pass.** Audio steady both ways on both legs, 1½ min+ |
 
-| 12 | The **z-voice Call app installed in HA** from the GitHub repository; Echo pointed at HA's IP | Echo signed in (`Phone line: registered`); Echo → phone and phone → house calls both worked |
+| 12 | The **z-voice Call app installed in HA** from the GitHub repository; Echo pointed at HA's IP | Echo signed in (`Phone line: registered`); Echo → phone call worked |
+| 13 | Echo → phone, phone on **home Wi-Fi**, app Debug on, hang up on the phone | Audio both ways for the whole call (5,593 packets), but the phone's hang-up (`BYE`) never reached Asterisk: the Echo stayed in the call until the 60 s silence timeout ended it (0.1.1) |
+| 14 | Same, phone on **mobile data** | **Pass.** The phone's hang-up arrived; the call ended at once |
 
 Lessons:
+- **A phone on the same home Wi-Fi as the house loses its hang-up** inside Linphone's
+  server (phone and house share one public address). Covered by a 20 s silence timeout;
+  the real fix to try later is RFC 5626 "outbound", which Linphone's server supports.
 - **Calls fail when the phone uses IPv6 and the house only has IPv4.** Linphone's server
   doesn't get the phone's in-call messages back to the house across that gap. The home
   network has no IPv6.

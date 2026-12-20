@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- A silent call is now hung up after 20 seconds instead of 60, so a satellite frees itself quickly when a hang-up is lost.
+- The house renews its Linphone sign-in every 5 minutes, so sign-ins left over from a restart expire sooner.
+
 ## 0.1.1
 
 - A call whose far side sends no audio for 60 seconds is hung up, so a lost hang-up cannot leave a satellite stuck in a call.

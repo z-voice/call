@@ -97,7 +97,7 @@ def test_silent_calls_are_hung_up_on_both_legs() -> None:
     name: str
     for name in ("linphone", "satellites"):
         endpoint: str = section(pjsip, name, "endpoint")
-        assert "rtp_timeout=60\n" in endpoint
+        assert "rtp_timeout=20\n" in endpoint
         assert "rtp_timeout_hold=300\n" in endpoint
 
 
@@ -113,3 +113,8 @@ def test_modules_needed_for_calls_are_never_skipped() -> None:
     needed: str
     for needed in ("chan_pjsip.so", "res_srtp.so", "app_dial.so", "res_pjsip.so", "codec_ulaw.so", "codec_alaw.so"):
         assert f"noload => {needed}" not in modules
+
+
+def test_house_sign_in_renews_every_five_minutes() -> None:
+    pjsip: str = render(options(), CERT, KEY)["pjsip.conf"]
+    assert "expiration=300\n" in section(pjsip, "linphone-reg", "registration")

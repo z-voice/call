@@ -64,5 +64,8 @@ in lower case without spaces (for "Grandpa Joe": `grandpajoe`).
 
 - One call at a time per satellite. Do-not-disturb or microphones off refuse calls.
 - After three unanswered rings within ten minutes, an Echo stops ringing for the rest of that time.
+- A phone on your **home Wi-Fi**: when it hangs up, Linphone's server does not pass the hang-up on
+  to the house. The satellite notices the silence and ends the call about 20 seconds later.
+  Phones on mobile data or other networks hang up normally.
 - Audio between satellites and the app is not encrypted (it stays on your home network).
 - Linphone's free service comes with no guarantee.
