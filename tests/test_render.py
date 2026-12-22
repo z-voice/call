@@ -97,7 +97,7 @@ def test_silent_calls_are_hung_up_on_both_legs() -> None:
     name: str
     for name in ("linphone", "satellites"):
         endpoint: str = section(pjsip, name, "endpoint")
-        assert "rtp_timeout=20\n" in endpoint
+        assert "rtp_timeout=3\n" in endpoint
         assert "rtp_timeout_hold=300\n" in endpoint
 
 

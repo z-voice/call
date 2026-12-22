@@ -27,11 +27,12 @@ RING_SECONDS: int = 45
 # restart expires soon (Linphone offers incoming calls to every sign-in). Seconds.
 REGISTRATION_SECONDS: int = 300
 
-# A call whose far side has sent no audio for this long is hung up, so a lost hang-up
-# cannot leave a satellite stuck in a call (and refusing new ones). Phones and satellites
-# send audio continuously during a call, even in silence. Seconds.
-# (A phone on the same home Wi-Fi as the house: Linphone's server loses its hang-up.)
-RTP_TIMEOUT: int = 20
+# A call whose far side has sent no audio for this long is hung up. Phones and satellites
+# send audio every 20 ms during a call, even in silence, so a few seconds of nothing means
+# the far side has gone. This also ends calls whose hang-up never arrives: Linphone for
+# Android with a VPN app on Wi-Fi drops its hang-up when the call ends (docs/test-log.md).
+# Seconds.
+RTP_TIMEOUT: int = 3
 RTP_TIMEOUT_HOLD: int = 300
 
 # Asterisk modules this app never uses: they only fill the log with 'declined to load'.

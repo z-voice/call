@@ -151,10 +151,10 @@ messages back across that gap. With **IPv6 switched off in the Linphone app**, c
 both directions held steadily past 1½ minutes on mobile data. Everything in the design
 is now proven.
 
-The app is installed in HA and working (0.1.2). One known limit: a phone on the home
-Wi-Fi loses its hang-up inside Linphone's server, so the satellite ends the call after
-20 s of silence instead. Still to do: the voice command; later, try RFC 5626 "outbound"
-for the Wi-Fi hang-up.
+The app is installed in HA and working (0.1.3). One known limit: Linphone for Android
+with a VPN app on Wi-Fi discards its hang-up as the call ends (Android switches the active
+network at that moment); the app ends such calls after 3 s of silence. Reported to Linphone.
+Still to do: the voice command.
 
 ## Next test: at home with the real pieces
 

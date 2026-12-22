@@ -50,11 +50,15 @@ entry `dad` → `dad.smith`; phone as above.
 | 12 | The **z-voice Call app installed in HA** from the GitHub repository; Echo pointed at HA's IP | Echo signed in (`Phone line: registered`); Echo → phone call worked |
 | 13 | Echo → phone, phone on **home Wi-Fi**, app Debug on, hang up on the phone | Audio both ways for the whole call (5,593 packets), but the phone's hang-up (`BYE`) never reached Asterisk: the Echo stayed in the call until the 60 s silence timeout ended it (0.1.1) |
 | 14 | Same, phone on **mobile data** | **Pass.** The phone's hang-up arrived; the call ended at once |
+| 15 | Packet capture on the test server, phone on Wi-Fi | The phone did not connect to the house directly; Linphone's server sent nothing to the house after the hang-up |
+| 16 | House = baresip 4.14 with RFC 5626 outbound and a GRUU (libre patched to accept `sips:` routes), phone on Wi-Fi | Hang-up still never arrived: not a house-side addressing problem |
+| 17 | Linphone's own log from the phone (same call) | **Cause found:** at hang-up Android switched the active network from Wi-Fi to the VPN app (`tun0`); Linphone set network reachability DOWN and discarded the BYE in state INIT, never sending it |
 
 Lessons:
-- **A phone on the same home Wi-Fi as the house loses its hang-up** inside Linphone's
-  server (phone and house share one public address). Covered by a 20 s silence timeout;
-  the real fix to try later is RFC 5626 "outbound", which Linphone's server supports.
+- **On Wi-Fi with a VPN app, Linphone for Android never sends its hang-up.** Its own log
+  shows Android switching the active network from Wi-Fi to the VPN as the call ends;
+  Linphone marks the network down and discards the pending BYE before sending it. Not
+  fixable on the house side; the app ends the call after 3 s of silence instead.
 - **Calls fail when the phone uses IPv6 and the house only has IPv4.** Linphone's server
   doesn't get the phone's in-call messages back to the house across that gap. The home
   network has no IPv6.
